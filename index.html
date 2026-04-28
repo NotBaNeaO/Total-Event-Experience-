@@ -1,0 +1,1063 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Total Event Experience | Miami's Premier Intimate Events</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --terracota: #C2714F;
+    --castano: #6B3F2A;
+    --dorado: #C9A84C;
+    --rosa: #E8C5B8;
+    --rosa-pastel: #F5DDD5;
+    --crema: #FAF6F0;
+    --oscuro: #1A1208;
+    --texto: #3D2B1F;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--crema);
+    color: var(--texto);
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 1.4rem 5%;
+    background: rgba(250,246,240,0.92);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(201,168,76,0.18);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.25rem; font-weight: 500; letter-spacing: 0.06em;
+    color: var(--castano); text-decoration: none;
+  }
+  .nav-logo span { color: var(--dorado); font-style: italic; }
+  .nav-links { display: flex; gap: 2.4rem; list-style: none; }
+  .nav-links a {
+    font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--texto); text-decoration: none; font-weight: 400;
+    transition: color 0.3s;
+  }
+  .nav-links a:hover { color: var(--dorado); }
+  .nav-cta {
+    font-size: 0.7rem; letter-spacing: 0.16em; text-transform: uppercase;
+    padding: 0.6rem 1.6rem; border: 1px solid var(--dorado);
+    color: var(--castano); text-decoration: none; font-weight: 500;
+    transition: all 0.3s; background: transparent;
+  }
+  .nav-cta:hover { background: var(--dorado); color: white; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    display: grid; grid-template-columns: 1fr 1fr;
+    padding-top: 80px;
+    position: relative; overflow: hidden;
+  }
+  .hero-left {
+    display: flex; flex-direction: column; justify-content: center;
+    padding: 5% 6% 5% 8%;
+    position: relative; z-index: 2;
+  }
+  .hero-eyebrow {
+    font-size: 0.68rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--dorado); font-weight: 400; margin-bottom: 1.4rem;
+    display: flex; align-items: center; gap: 0.8rem;
+  }
+  .hero-eyebrow::before {
+    content: ''; display: block; width: 32px; height: 1px; background: var(--dorado);
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(3.2rem, 5.5vw, 5.5rem);
+    font-weight: 300; line-height: 1.05;
+    color: var(--castano); margin-bottom: 1.6rem;
+  }
+  .hero-title em { font-style: italic; color: var(--terracota); }
+  .hero-subtitle {
+    font-size: 0.88rem; line-height: 1.9; color: var(--texto);
+    max-width: 420px; margin-bottom: 2.8rem; font-weight: 300;
+    opacity: 0.85;
+  }
+  .hero-actions { display: flex; gap: 1.2rem; align-items: center; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 0.9rem 2.4rem; background: var(--castano); color: var(--crema);
+    text-decoration: none; font-size: 0.72rem; letter-spacing: 0.18em;
+    text-transform: uppercase; font-weight: 500;
+    transition: all 0.35s; border: 1px solid var(--castano);
+    display: inline-block;
+  }
+  .btn-primary:hover { background: var(--dorado); border-color: var(--dorado); }
+  .btn-ghost {
+    padding: 0.9rem 2.4rem; background: transparent; color: var(--castano);
+    text-decoration: none; font-size: 0.72rem; letter-spacing: 0.18em;
+    text-transform: uppercase; font-weight: 400;
+    border: 1px solid rgba(107,63,42,0.3); transition: all 0.35s;
+    display: inline-block;
+  }
+  .btn-ghost:hover { border-color: var(--castano); }
+
+  .hero-stats {
+    display: flex; gap: 2.4rem; margin-top: 3.2rem;
+    padding-top: 2.4rem; border-top: 1px solid rgba(201,168,76,0.2);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 2.2rem;
+    font-weight: 300; color: var(--terracota); line-height: 1;
+  }
+  .stat-label {
+    font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--texto); opacity: 0.6; margin-top: 0.3rem;
+  }
+
+  .hero-right {
+    position: relative; overflow: hidden;
+    background: var(--oscuro);
+  }
+  .hero-collage {
+    position: absolute; inset: 0;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr;
+    gap: 3px;
+  }
+  .hero-img {
+    background-size: cover; background-position: center;
+    transition: transform 0.6s ease;
+  }
+  .hero-img:hover { transform: scale(1.04); }
+  .hero-img-1 { background-color: #d4b8a5; }
+  .hero-img-2 { background-color: #c9a884; }
+  .hero-img-3 { background-color: #b89070; }
+  .hero-img-4 { background-color: #a07858; }
+
+  /* Decorative floral SVG overlay */
+  .hero-floral {
+    position: absolute; bottom: -20px; left: -20px; opacity: 0.06; z-index: 1;
+    width: 300px; pointer-events: none;
+  }
+
+  /* Balloons */
+  .balloon { position: absolute; border-radius: 50%; opacity: 0.12; }
+
+  /* ── SECTION TITLES ── */
+  .section-eyebrow {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: var(--dorado); margin-bottom: 1rem;
+    display: flex; align-items: center; gap: 0.8rem; justify-content: center;
+  }
+  .section-eyebrow::before, .section-eyebrow::after {
+    content: ''; display: block; width: 24px; height: 1px; background: var(--dorado);
+  }
+  .section-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.2rem, 4vw, 3.5rem); font-weight: 300;
+    color: var(--castano); line-height: 1.1; text-align: center;
+  }
+  .section-title em { font-style: italic; color: var(--terracota); }
+
+  /* ── ABOUT ── */
+  .about {
+    padding: 7rem 8%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 5rem; align-items: center;
+  }
+  .about-text { }
+  .about-body {
+    font-size: 0.95rem; line-height: 1.95; color: var(--texto); font-weight: 300;
+    margin-top: 1.6rem; margin-bottom: 2rem; opacity: 0.85;
+  }
+  .about-highlight {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+    font-style: italic; color: var(--terracota); line-height: 1.5;
+    border-left: 2px solid var(--dorado); padding-left: 1.4rem; margin: 2rem 0;
+  }
+  .about-visual {
+    position: relative; display: grid;
+    grid-template-columns: 1fr 1fr; gap: 0.8rem;
+  }
+  .about-card {
+    background: var(--rosa-pastel); padding: 2.4rem 2rem; text-align: center;
+    transition: transform 0.3s;
+  }
+  .about-card:hover { transform: translateY(-4px); }
+  .about-card:nth-child(2) { margin-top: 2rem; background: #ede0d6; }
+  .about-card:nth-child(3) { margin-top: -2rem; background: #e6d8cc; }
+  .about-card:nth-child(4) { background: var(--rosa-pastel); }
+  .about-card-icon {
+    font-size: 1.8rem; margin-bottom: 0.6rem; display: block;
+  }
+  .about-card-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1rem;
+    color: var(--castano); font-weight: 500;
+  }
+  .about-card-text {
+    font-size: 0.72rem; color: var(--texto); opacity: 0.7;
+    margin-top: 0.3rem; line-height: 1.6;
+  }
+
+  /* ── PACKAGES ── */
+  .packages {
+    padding: 7rem 8%;
+    background: var(--oscuro);
+    position: relative; overflow: hidden;
+  }
+  .packages::before {
+    content: ''; position: absolute; inset: 0;
+    background: linear-gradient(135deg, rgba(194,113,79,0.06) 0%, transparent 60%);
+    pointer-events: none;
+  }
+  .packages .section-eyebrow { color: var(--dorado); }
+  .packages .section-title { color: var(--crema); }
+  .packages .section-title em { color: var(--rosa); }
+  .packages-subtitle {
+    text-align: center; font-size: 0.85rem; color: rgba(250,246,240,0.55);
+    margin-top: 0.8rem; font-weight: 300; letter-spacing: 0.04em;
+  }
+
+  .packages-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5px;
+    margin-top: 4rem; position: relative;
+  }
+  .package-card {
+    background: rgba(255,255,255,0.04); padding: 3rem 2rem;
+    border-top: 2px solid transparent; transition: all 0.4s;
+    cursor: default; position: relative; overflow: hidden;
+  }
+  .package-card::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0;
+    height: 2px; background: var(--dorado);
+    transform: scaleX(0); transition: transform 0.4s; transform-origin: left;
+  }
+  .package-card:hover::before { transform: scaleX(1); }
+  .package-card:hover { background: rgba(255,255,255,0.07); }
+  .package-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3.5rem; font-weight: 300; color: rgba(201,168,76,0.15);
+    line-height: 1; margin-bottom: 1rem;
+  }
+  .package-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.4rem; font-weight: 400; color: var(--crema); margin-bottom: 0.6rem;
+  }
+  .package-desc {
+    font-size: 0.75rem; color: rgba(250,246,240,0.5); line-height: 1.8;
+    font-weight: 300;
+  }
+  .package-features {
+    margin-top: 1.6rem; list-style: none;
+  }
+  .package-features li {
+    font-size: 0.72rem; color: rgba(250,246,240,0.65); padding: 0.45rem 0;
+    border-bottom: 1px solid rgba(255,255,255,0.05); display: flex;
+    align-items: center; gap: 0.5rem;
+  }
+  .package-features li::before { content: '◆'; color: var(--dorado); font-size: 0.4rem; }
+
+  /* ── SERVICES ── */
+  .services { padding: 7rem 8%; background: var(--rosa-pastel); }
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    margin-top: 4rem;
+  }
+  .service-item {
+    background: var(--crema); padding: 3rem 2.5rem;
+    transition: all 0.35s; position: relative; overflow: hidden;
+  }
+  .service-item::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 0;
+    background: var(--terracota); transition: height 0.35s; z-index: 0;
+  }
+  .service-item:hover::after { height: 4px; }
+  .service-icon { font-size: 2rem; margin-bottom: 1.2rem; display: block; }
+  .service-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.3rem;
+    font-weight: 500; color: var(--castano); margin-bottom: 0.6rem;
+  }
+  .service-desc {
+    font-size: 0.78rem; color: var(--texto); opacity: 0.7; line-height: 1.8;
+    font-weight: 300;
+  }
+
+  /* ── MENU ── */
+  .menu { padding: 7rem 8%; }
+  .menu-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 4rem;
+    margin-top: 4rem; align-items: start;
+  }
+  .menu-text .section-eyebrow, .menu-text .section-title { text-align: left; }
+  .menu-text .section-eyebrow::after { display: none; }
+  .menu-body {
+    font-size: 0.88rem; line-height: 1.9; margin-top: 1.4rem; font-weight: 300;
+    opacity: 0.8;
+  }
+  .menu-categories { margin-top: 2.4rem; }
+  .menu-cat {
+    padding: 1.2rem 0; border-bottom: 1px solid rgba(201,168,76,0.2);
+  }
+  .menu-cat-title {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+    color: var(--castano); font-weight: 500; margin-bottom: 0.3rem;
+  }
+  .menu-cat-items {
+    font-size: 0.75rem; color: var(--texto); opacity: 0.65; font-weight: 300;
+  }
+  .menu-visual {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 0.6rem;
+  }
+  .menu-img {
+    aspect-ratio: 3/4; background: #d4c4b4; overflow: hidden; position: relative;
+  }
+  .menu-img:nth-child(2) { margin-top: 1.5rem; background: #c8b49a; }
+  .menu-img:nth-child(3) { background: #bca888; }
+  .menu-img:nth-child(4) { margin-top: -1.5rem; background: #d0bca0; }
+  .menu-img-label {
+    position: absolute; bottom: 0; left: 0; right: 0;
+    padding: 0.8rem; background: linear-gradient(to top, rgba(26,18,8,0.7), transparent);
+    font-size: 0.65rem; letter-spacing: 0.12em; text-transform: uppercase;
+    color: white; font-weight: 400;
+  }
+
+  /* ── GALLERY ── */
+  .gallery { padding: 7rem 8%; background: var(--oscuro); }
+  .gallery .section-title { color: var(--crema); }
+  .gallery .section-title em { color: var(--rosa); }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    grid-template-rows: repeat(2, 220px);
+    gap: 0.5rem; margin-top: 3.5rem;
+  }
+  .gallery-item {
+    overflow: hidden; position: relative;
+    background: rgba(255,255,255,0.06);
+    transition: transform 0.4s;
+  }
+  .gallery-item:nth-child(1) { grid-column: span 2; grid-row: span 2; background: #8a6050; }
+  .gallery-item:nth-child(2) { grid-column: span 2; background: #b09080; }
+  .gallery-item:nth-child(3) { grid-column: span 2; background: #d4a494; }
+  .gallery-item:nth-child(4) { background: #906858; }
+  .gallery-item:nth-child(5) { background: #c8b0a0; }
+  .gallery-item:nth-child(6) { grid-column: span 2; background: #a88070; }
+  .gallery-item::after {
+    content: ''; position: absolute; inset: 0;
+    background: rgba(194,113,79,0); transition: background 0.35s;
+  }
+  .gallery-item:hover::after { background: rgba(194,113,79,0.2); }
+  .gallery-placeholder {
+    position: absolute; inset: 0; display: flex; align-items: center;
+    justify-content: center; font-size: 1.5rem; opacity: 0.3;
+  }
+
+  /* ── INSTAGRAM STRIP ── */
+  .ig-strip { padding: 2rem 8%; background: var(--rosa-pastel); }
+  .ig-inner {
+    display: flex; align-items: center; justify-content: space-between;
+    flex-wrap: wrap; gap: 1rem;
+  }
+  .ig-text {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.1rem;
+    color: var(--castano); font-style: italic;
+  }
+  .ig-handle {
+    font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--terracota); text-decoration: none; font-weight: 500;
+    display: flex; align-items: center; gap: 0.5rem; transition: color 0.3s;
+  }
+  .ig-handle:hover { color: var(--dorado); }
+  .ig-stats { display: flex; gap: 2rem; }
+  .ig-stat { text-align: center; }
+  .ig-stat-num {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.4rem;
+    color: var(--castano); font-weight: 300;
+  }
+  .ig-stat-label { font-size: 0.6rem; letter-spacing: 0.18em; opacity: 0.6; text-transform: uppercase; }
+
+  /* ── CTA BANNER ── */
+  .cta-banner {
+    padding: 6rem 8%; text-align: center; position: relative; overflow: hidden;
+    background: var(--terracota);
+  }
+  .cta-banner::before {
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(201,168,76,0.2) 0%, transparent 65%);
+    pointer-events: none;
+  }
+  .cta-banner-eyebrow {
+    font-size: 0.65rem; letter-spacing: 0.3em; text-transform: uppercase;
+    color: rgba(250,246,240,0.65); margin-bottom: 1rem;
+  }
+  .cta-banner-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 300;
+    color: var(--crema); line-height: 1.1; margin-bottom: 0.8rem;
+  }
+  .cta-banner-title em { font-style: italic; }
+  .cta-banner-sub {
+    font-size: 0.88rem; color: rgba(250,246,240,0.75); margin-bottom: 2.4rem;
+    font-weight: 300; max-width: 480px; margin-left: auto; margin-right: auto;
+    line-height: 1.8;
+  }
+  .cta-actions { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
+  .btn-light {
+    padding: 0.9rem 2.4rem; background: var(--crema); color: var(--castano);
+    text-decoration: none; font-size: 0.72rem; letter-spacing: 0.18em;
+    text-transform: uppercase; font-weight: 500; transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-light:hover { background: var(--dorado); color: white; }
+  .btn-outline-light {
+    padding: 0.9rem 2.4rem; background: transparent; color: var(--crema);
+    text-decoration: none; font-size: 0.72rem; letter-spacing: 0.18em;
+    text-transform: uppercase; font-weight: 400;
+    border: 1px solid rgba(250,246,240,0.5); transition: all 0.3s;
+    display: inline-block;
+  }
+  .btn-outline-light:hover { border-color: var(--crema); background: rgba(250,246,240,0.1); }
+
+  /* ── CONTACT ── */
+  .contact {
+    padding: 7rem 8%;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 6rem; align-items: start;
+  }
+  .contact-info {}
+  .contact-info .section-eyebrow, .contact-info .section-title { text-align: left; }
+  .contact-info .section-eyebrow::after { display: none; }
+  .contact-body {
+    font-size: 0.88rem; line-height: 1.9; margin-top: 1.4rem; font-weight: 300; opacity: 0.8;
+  }
+  .contact-items { margin-top: 2.4rem; display: flex; flex-direction: column; gap: 1.2rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 1rem;
+  }
+  .contact-item-icon {
+    width: 38px; height: 38px; background: var(--rosa-pastel);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem; flex-shrink: 0;
+  }
+  .contact-item-label {
+    font-size: 0.62rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--dorado); font-weight: 500;
+  }
+  .contact-item-value {
+    font-size: 0.9rem; color: var(--texto); margin-top: 0.15rem; font-weight: 300;
+  }
+
+  .contact-form {}
+  .form-group { margin-bottom: 1.4rem; }
+  .form-label {
+    display: block; font-size: 0.65rem; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--texto); opacity: 0.7; margin-bottom: 0.5rem; font-weight: 500;
+  }
+  .form-input, .form-textarea, .form-select {
+    width: 100%; padding: 0.85rem 1rem;
+    border: 1px solid rgba(107,63,42,0.2); background: transparent;
+    font-family: 'Jost', sans-serif; font-size: 0.85rem; color: var(--texto);
+    outline: none; transition: border-color 0.3s; appearance: none;
+  }
+  .form-input:focus, .form-textarea:focus, .form-select:focus {
+    border-color: var(--dorado);
+  }
+  .form-textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .form-btn {
+    width: 100%; padding: 1rem; background: var(--castano); color: var(--crema);
+    border: none; font-family: 'Jost', sans-serif; font-size: 0.72rem;
+    letter-spacing: 0.18em; text-transform: uppercase; font-weight: 500;
+    cursor: pointer; transition: background 0.3s;
+  }
+  .form-btn:hover { background: var(--dorado); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--oscuro); padding: 4rem 8% 2rem;
+    border-top: 1px solid rgba(201,168,76,0.15);
+  }
+  .footer-top {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr; gap: 4rem;
+    padding-bottom: 3rem; border-bottom: 1px solid rgba(255,255,255,0.06);
+  }
+  .footer-brand-name {
+    font-family: 'Cormorant Garamond', serif; font-size: 1.6rem;
+    font-weight: 300; color: var(--crema); margin-bottom: 0.8rem;
+  }
+  .footer-brand-name span { font-style: italic; color: var(--dorado); }
+  .footer-tagline {
+    font-size: 0.78rem; color: rgba(250,246,240,0.5); line-height: 1.8;
+    font-weight: 300; max-width: 260px;
+  }
+  .footer-col-title {
+    font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--dorado); margin-bottom: 1.4rem; font-weight: 500;
+  }
+  .footer-links { list-style: none; display: flex; flex-direction: column; gap: 0.7rem; }
+  .footer-links a {
+    font-size: 0.78rem; color: rgba(250,246,240,0.5); text-decoration: none;
+    transition: color 0.3s; font-weight: 300;
+  }
+  .footer-links a:hover { color: var(--dorado); }
+  .footer-bottom {
+    display: flex; justify-content: space-between; align-items: center;
+    padding-top: 2rem; flex-wrap: wrap; gap: 1rem;
+  }
+  .footer-copy {
+    font-size: 0.68rem; color: rgba(250,246,240,0.3); font-weight: 300;
+  }
+  .footer-social { display: flex; gap: 1rem; }
+  .social-btn {
+    width: 36px; height: 36px; border: 1px solid rgba(255,255,255,0.1);
+    display: flex; align-items: center; justify-content: center;
+    color: rgba(250,246,240,0.4); text-decoration: none; font-size: 0.75rem;
+    transition: all 0.3s;
+  }
+  .social-btn:hover { border-color: var(--dorado); color: var(--dorado); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .animate-up {
+    opacity: 0; animation: fadeUp 0.8s ease forwards;
+  }
+  .delay-1 { animation-delay: 0.15s; }
+  .delay-2 { animation-delay: 0.3s; }
+  .delay-3 { animation-delay: 0.45s; }
+  .delay-4 { animation-delay: 0.6s; }
+
+  /* ── MOBILE ── */
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .hero-right { height: 50vw; }
+    .about, .contact { grid-template-columns: 1fr; gap: 3rem; }
+    .packages-grid { grid-template-columns: 1fr 1fr; }
+    .services-grid { grid-template-columns: 1fr 1fr; }
+    .menu-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+    .footer-top { grid-template-columns: 1fr 1fr; gap: 2rem; }
+    .nav-links { display: none; }
+  }
+  @media (max-width: 580px) {
+    .packages-grid { grid-template-columns: 1fr; }
+    .services-grid { grid-template-columns: 1fr; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; }
+    .form-row { grid-template-columns: 1fr; }
+  }
+
+  /* ── FLORAL DECORATION ── */
+  .floral-divider {
+    text-align: center; padding: 1.5rem; color: var(--dorado);
+    font-size: 1.2rem; opacity: 0.5; letter-spacing: 0.5rem;
+  }
+
+  /* ── MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden; background: var(--dorado); padding: 0.8rem 0;
+  }
+  .marquee-track {
+    display: flex; gap: 0; white-space: nowrap;
+    animation: marquee 22s linear infinite;
+  }
+  .marquee-item {
+    font-size: 0.65rem; letter-spacing: 0.2em; text-transform: uppercase;
+    color: white; padding: 0 2rem; font-weight: 400; flex-shrink: 0;
+  }
+  .marquee-dot { opacity: 0.5; }
+  @keyframes marquee {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">Total <span>&</span> Event Experience</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#packages">Packages</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#menu">Menu</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-cta" href="#contact">Book Now</a>
+</nav>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" style="margin-top:80px;">
+  <div class="marquee-track">
+    <span class="marquee-item">Exclusive Intimate Events</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Miami, FL</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">10–35 Guests</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">4 Packages Available</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Decor · Catering · Drinks · Waitstaff</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Fully Personalized</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <!-- repeat for seamless loop -->
+    <span class="marquee-item">Exclusive Intimate Events</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Miami, FL</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">10–35 Guests</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">4 Packages Available</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Decor · Catering · Drinks · Waitstaff</span>
+    <span class="marquee-item marquee-dot">✦</span>
+    <span class="marquee-item">Fully Personalized</span>
+    <span class="marquee-item marquee-dot">✦</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-left">
+    <p class="hero-eyebrow animate-up">Miami's Premier Event Studio</p>
+    <h1 class="hero-title animate-up delay-1">
+      Every detail<br>tells <em>your</em><br>story.
+    </h1>
+    <p class="hero-subtitle animate-up delay-2">
+      We specialize in exclusive, intimate events for 10 to 35 guests — fully personalized to your vision. From setup to teardown, we handle every detail so you simply celebrate.
+    </p>
+    <div class="hero-actions animate-up delay-3">
+      <a href="#contact" class="btn-primary">Book Your Event</a>
+      <a href="#packages" class="btn-ghost">View Packages</a>
+    </div>
+    <div class="hero-stats animate-up delay-4">
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">Curated<br>Packages</div>
+      </div>
+      <div>
+        <div class="stat-num">35</div>
+        <div class="stat-label">Max Guests<br>per Event</div>
+      </div>
+      <div>
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Fully<br>Handled</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div class="hero-collage">
+      <div class="hero-img hero-img-1" style="display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:.25">🎈</div>
+      <div class="hero-img hero-img-2" style="display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:.25">🌸</div>
+      <div class="hero-img hero-img-3" style="display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:.25">🥂</div>
+      <div class="hero-img hero-img-4" style="display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:.25">✨</div>
+    </div>
+    <!-- Decorative logo text overlay -->
+    <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:2;">
+      <div style="text-align:center;padding:2rem;">
+        <div style="font-family:'Cormorant Garamond',serif;font-size:3rem;font-weight:300;color:rgba(250,246,240,0.9);line-height:1.1;">
+          Total <em style="color:var(--dorado)">&amp;</em><br>Event
+        </div>
+        <div style="font-size:0.65rem;letter-spacing:0.35em;text-transform:uppercase;color:rgba(250,246,240,0.6);margin-top:0.5rem;">Experience</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-text">
+    <p class="section-eyebrow" style="justify-content:flex-start;"> <span style="display:block;width:24px;height:1px;background:var(--dorado)"></span> Our Philosophy</p>
+    <h2 class="section-title" style="text-align:left;">Cada fiesta<br><em>cuenta algo.</em></h2>
+    <p class="about-highlight">
+      "Every party tells a story" — and yours deserves to be extraordinary.
+    </p>
+    <p class="about-body">
+      Total Event Experience was born from the belief that intimate celebrations deserve the same grandeur as large-scale events. Based in Miami, we curate one-of-a-kind gatherings for 10 to 35 guests, where every element — from the balloon arch to the last canapé — is thoughtfully designed around you.
+    </p>
+    <p class="about-body" style="margin-top:-0.5rem;">
+      We handle everything: decor, catering, drinks, and waitstaff. You just show up and celebrate.
+    </p>
+    <a href="#contact" class="btn-primary" style="margin-top:1rem;display:inline-block;">Start Planning</a>
+  </div>
+  <div class="about-visual">
+    <div class="about-card">
+      <span class="about-card-icon">🎨</span>
+      <div class="about-card-title">Custom Decor</div>
+      <div class="about-card-text">Tailored to your colors, theme, and personality.</div>
+    </div>
+    <div class="about-card">
+      <span class="about-card-icon">🍽️</span>
+      <div class="about-card-title">Full Catering</div>
+      <div class="about-card-text">Curated menus from grazings boards to waffle bars.</div>
+    </div>
+    <div class="about-card">
+      <span class="about-card-icon">🥂</span>
+      <div class="about-card-title">Bar Service</div>
+      <div class="about-card-text">Signature cocktails, mocktails and fine beverages.</div>
+    </div>
+    <div class="about-card">
+      <span class="about-card-icon">👑</span>
+      <div class="about-card-title">White Glove</div>
+      <div class="about-card-text">Professional waitstaff so you enjoy every moment.</div>
+    </div>
+  </div>
+</section>
+
+<div class="floral-divider">✿ ✦ ✿</div>
+
+<!-- PACKAGES -->
+<section class="packages" id="packages">
+  <p class="section-eyebrow">Choose Your Perfect Experience</p>
+  <h2 class="section-title">Four <em>curated</em> packages</h2>
+  <p class="packages-subtitle">10 – 35 guests · Fully personalized · Simply handled</p>
+
+  <div class="packages-grid">
+    <div class="package-card">
+      <div class="package-num">01</div>
+      <div class="package-name">The Essential</div>
+      <div class="package-desc">An intimate gathering with all the essentials beautifully arranged.</div>
+      <ul class="package-features">
+        <li>Custom balloon arrangement</li>
+        <li>Grazing board & snacks</li>
+        <li>Basic drink station</li>
+        <li>2hr waitstaff</li>
+        <li>Up to 15 guests</li>
+      </ul>
+    </div>
+    <div class="package-card">
+      <div class="package-num">02</div>
+      <div class="package-name">The Signature</div>
+      <div class="package-desc">Elevated design meets curated culinary experiences.</div>
+      <ul class="package-features">
+        <li>Floral & balloon decor</li>
+        <li>Full catering menu</li>
+        <li>Signature cocktail bar</li>
+        <li>4hr waitstaff</li>
+        <li>Up to 25 guests</li>
+      </ul>
+    </div>
+    <div class="package-card">
+      <div class="package-num">03</div>
+      <div class="package-name">The Exclusive</div>
+      <div class="package-desc">A masterpiece event designed to leave a lasting impression.</div>
+      <ul class="package-features">
+        <li>Full custom decor setup</li>
+        <li>Multi-course catering</li>
+        <li>Premium open bar</li>
+        <li>6hr waitstaff team</li>
+        <li>Up to 35 guests</li>
+      </ul>
+    </div>
+    <div class="package-card">
+      <div class="package-num">04</div>
+      <div class="package-name">The Bespoke</div>
+      <div class="package-desc">Total creative freedom — every detail designed from scratch, just for you.</div>
+      <ul class="package-features">
+        <li>Fully custom design</li>
+        <li>Chef-curated menu</li>
+        <li>Premium full service</li>
+        <li>All-day event team</li>
+        <li>Any guest count</li>
+      </ul>
+    </div>
+  </div>
+
+  <div style="text-align:center;margin-top:3rem;">
+    <a href="#contact" class="btn-ghost" style="color:var(--crema);border-color:rgba(250,246,240,0.3);">Request Pricing</a>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services" id="services">
+  <p class="section-eyebrow">What We Offer</p>
+  <h2 class="section-title">We handle <em>everything</em></h2>
+  <div class="services-grid">
+    <div class="service-item">
+      <span class="service-icon">🎈</span>
+      <div class="service-name">Decor & Design</div>
+      <div class="service-desc">From balloon arches to floral centrepieces, elegant table settings, themed installations, and every visual detail that makes your event uniquely yours.</div>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">🍽️</span>
+      <div class="service-name">Catering</div>
+      <div class="service-desc">Thoughtfully crafted menus from grazing boards and finger foods to waffle bars and charcuterie spreads. Every bite thoughtfully crafted.</div>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">🍹</span>
+      <div class="service-name">Drinks</div>
+      <div class="service-desc">Curated beverage programs including signature cocktails, mocktails, wine pairings, and themed drink stations that delight your guests.</div>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">🤵</span>
+      <div class="service-name">Waitstaff</div>
+      <div class="service-desc">Professional, attentive staff who ensure seamless service from arrival to farewell, so you and your guests are always taken care of.</div>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">📋</span>
+      <div class="service-name">Event Planning</div>
+      <div class="service-desc">Full coordination from initial concept to day-of execution. We manage vendors, timelines, logistics — all of it — so you celebrate stress-free.</div>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">🎂</span>
+      <div class="service-name">Special Occasions</div>
+      <div class="service-desc">Birthdays, baby showers, bridal events, anniversaries, graduations — no matter the milestone, we craft an unforgettable experience around it.</div>
+    </div>
+  </div>
+</section>
+
+<!-- MENU -->
+<section class="menu" id="menu">
+  <div class="menu-grid">
+    <div class="menu-text">
+      <p class="section-eyebrow" style="justify-content:flex-start;"><span style="display:block;width:24px;height:1px;background:var(--dorado)"></span> Curated Experiences</p>
+      <h2 class="section-title" style="text-align:left;">Our <em>Menu</em></h2>
+      <p class="menu-body">Every detail thoughtfully crafted — from grazing boards to balloon arches, floral bars to waffle bars. Our culinary team designs menus to complement your aesthetic and delight your guests.</p>
+      <div class="menu-categories">
+        <div class="menu-cat">
+          <div class="menu-cat-title">🧀 Grazing & Boards</div>
+          <div class="menu-cat-items">Charcuterie boards, mezze platters, artisanal cheese selections, seasonal fruit displays</div>
+        </div>
+        <div class="menu-cat">
+          <div class="menu-cat-title">🥗 Light Bites</div>
+          <div class="menu-cat-items">Finger sandwiches, bruschetta, crostini, stuffed mushrooms, mini quiches</div>
+        </div>
+        <div class="menu-cat">
+          <div class="menu-cat-title">🧇 Sweet Station</div>
+          <div class="menu-cat-items">Waffle bar, dessert tower, macarons, mini cakes, chocolate fondue</div>
+        </div>
+        <div class="menu-cat">
+          <div class="menu-cat-title">🍹 Beverage Bar</div>
+          <div class="menu-cat-items">Signature cocktails, mocktail station, wine & spirits, custom themed drinks</div>
+        </div>
+      </div>
+    </div>
+    <div class="menu-visual">
+      <div class="menu-img">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:.3">🧀</div>
+        <div class="menu-img-label">Grazing Boards</div>
+      </div>
+      <div class="menu-img">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:.3">🍹</div>
+        <div class="menu-img-label">Signature Drinks</div>
+      </div>
+      <div class="menu-img">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:.3">🧇</div>
+        <div class="menu-img-label">Sweet Station</div>
+      </div>
+      <div class="menu-img">
+        <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:3rem;opacity:.3">🎂</div>
+        <div class="menu-img-label">Custom Cakes</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <p class="section-eyebrow">Our Work</p>
+  <h2 class="section-title">Moments we've <em>created</em></h2>
+  <div class="gallery-grid">
+    <div class="gallery-item"><div class="gallery-placeholder">🎈</div></div>
+    <div class="gallery-item"><div class="gallery-placeholder">🌸</div></div>
+    <div class="gallery-item"><div class="gallery-placeholder">🥂</div></div>
+    <div class="gallery-item"><div class="gallery-placeholder">🎂</div></div>
+    <div class="gallery-item"><div class="gallery-placeholder">✨</div></div>
+    <div class="gallery-item"><div class="gallery-placeholder">🎊</div></div>
+  </div>
+  <div style="text-align:center;margin-top:2.4rem;">
+    <a href="https://instagram.com/totalyeventexperience" target="_blank" class="btn-ghost" style="color:var(--crema);border-color:rgba(250,246,240,0.25);">
+      See More on Instagram @totalyeventexperience
+    </a>
+  </div>
+</section>
+
+<!-- IG STRIP -->
+<div class="ig-strip">
+  <div class="ig-inner">
+    <p class="ig-text">"Where every detail tells your story."</p>
+    <div class="ig-stats">
+      <div class="ig-stat">
+        <div class="ig-stat-num">27</div>
+        <div class="ig-stat-label">Posts</div>
+      </div>
+      <div class="ig-stat">
+        <div class="ig-stat-num">3</div>
+        <div class="ig-stat-label">Followers</div>
+      </div>
+    </div>
+    <a href="https://instagram.com/totalyeventexperience" target="_blank" class="ig-handle">
+      <span>📷</span> @totalyeventexperience
+    </a>
+  </div>
+</div>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <p class="cta-banner-eyebrow">Limited Spots Available</p>
+  <h2 class="cta-banner-title">No plan yet for<br><em>your big day?</em></h2>
+  <p class="cta-banner-sub">We'll handle everything, from setup to the last toast. Slots are filling fast — book today and let us craft something extraordinary just for you.</p>
+  <div class="cta-actions">
+    <a href="#contact" class="btn-light">Book Your Event</a>
+    <a href="https://wa.me/13055403213" target="_blank" class="btn-outline-light">WhatsApp Us</a>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-info">
+    <p class="section-eyebrow" style="justify-content:flex-start;"><span style="width:24px;height:1px;background:var(--dorado);display:block"></span> Get In Touch</p>
+    <h2 class="section-title" style="text-align:left;">Let's plan your<br><em>perfect event</em></h2>
+    <p class="contact-body">Ready to start planning? Reach out and we'll put together a custom proposal tailored to your vision, date, and guest count.</p>
+    <div class="contact-items">
+      <div class="contact-item">
+        <div class="contact-item-icon">📱</div>
+        <div>
+          <div class="contact-item-label">Phone / WhatsApp</div>
+          <div class="contact-item-value">+1 (305) 540-3213</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📍</div>
+        <div>
+          <div class="contact-item-label">Location</div>
+          <div class="contact-item-value">Miami, Florida</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">👥</div>
+        <div>
+          <div class="contact-item-label">Guest Capacity</div>
+          <div class="contact-item-value">10 – 35 guests per event</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="contact-item-icon">📷</div>
+        <div>
+          <div class="contact-item-label">Instagram</div>
+          <div class="contact-item-value">@totalyeventexperience</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="contact-form">
+    <h3 style="font-family:'Cormorant Garamond',serif;font-size:1.4rem;font-weight:400;color:var(--castano);margin-bottom:2rem;">Send us a message</h3>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">First Name</label>
+        <input class="form-input" type="text" placeholder="Your name">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Last Name</label>
+        <input class="form-input" type="text" placeholder="Last name">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Phone / WhatsApp</label>
+      <input class="form-input" type="tel" placeholder="+1 (305) 000-0000">
+    </div>
+    <div class="form-group">
+      <label class="form-label">Event Type</label>
+      <select class="form-select">
+        <option value="">Select an occasion...</option>
+        <option>Birthday Party</option>
+        <option>Baby Shower</option>
+        <option>Bridal Shower</option>
+        <option>Anniversary</option>
+        <option>Graduation</option>
+        <option>Corporate Event</option>
+        <option>Other</option>
+      </select>
+    </div>
+    <div class="form-row">
+      <div class="form-group">
+        <label class="form-label">Event Date</label>
+        <input class="form-input" type="date">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Guest Count</label>
+        <input class="form-input" type="number" placeholder="10–35 guests" min="10" max="35">
+      </div>
+    </div>
+    <div class="form-group">
+      <label class="form-label">Tell us about your vision</label>
+      <textarea class="form-textarea" placeholder="Describe your ideal event, theme, colors, special requests..."></textarea>
+    </div>
+    <button class="form-btn" onclick="handleSubmit(this)">Send Message</button>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand-name">Total <span>&amp;</span> Event<br>Experience</div>
+      <p class="footer-tagline">Exclusive, intimate events for 10–35 guests in Miami. Every detail, fully handled. Every party tells a story.</p>
+    </div>
+    <div>
+      <div class="footer-col-title">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#packages">Packages</a></li>
+        <li><a href="#services">Services</a></li>
+        <li><a href="#menu">Our Menu</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-col-title">Contact</div>
+      <ul class="footer-links">
+        <li><a href="tel:+13055403213">+1 (305) 540-3213</a></li>
+        <li><a href="https://wa.me/13055403213">WhatsApp</a></li>
+        <li><a href="https://instagram.com/totalyeventexperience">@totalyeventexperience</a></li>
+        <li><a href="#">Miami, Florida</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p class="footer-copy">© 2025 Total Event Experience · Miami, FL · All rights reserved.</p>
+    <div class="footer-social">
+      <a href="https://instagram.com/totalyeventexperience" class="social-btn" target="_blank">IG</a>
+      <a href="https://wa.me/13055403213" class="social-btn" target="_blank">WA</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  // Smooth reveal on scroll
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+      }
+    });
+  }, { threshold: 0.12 });
+
+  document.querySelectorAll('.package-card, .service-item, .about-card, .menu-cat').forEach(el => {
+    el.style.opacity = '0';
+    el.style.transform = 'translateY(24px)';
+    el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+    observer.observe(el);
+  });
+
+  function handleSubmit(btn) {
+    btn.textContent = 'Message Sent ✓';
+    btn.style.background = 'var(--dorado)';
+    btn.disabled = true;
+    setTimeout(() => {
+      btn.textContent = 'Send Message';
+      btn.style.background = '';
+      btn.disabled = false;
+    }, 3000);
+  }
+</script>
+</body>
+</html>
